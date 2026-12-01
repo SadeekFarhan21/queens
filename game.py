@@ -18,7 +18,19 @@ x = random.randint(0, len(puzzle) - 1)
 y = random.randint(0, len(puzzle) - 1)
 
 print(puzzle[x][y])
-puzzle[x] = puzzle[x].replace(puzzle[x][y], 'X')
+puzzle[x] = puzzle[x][:y] + 'Q' + puzzle[x][y+1:]
 print(puzzle[x][y])
-puzzle[x] = puzzle[x].replace(puzzle[x][y], 'Q')
+puzzle[x] = puzzle[x][:y] + 'Q' + puzzle[x][y+1:]
 print(puzzle[x][y])
+
+
+## so we know hwo to check 
+def valid_checker(puzzle):
+    ## now there are like three rules, same rows, same colums and same color can't have a queen
+    queens = []
+    for r, row in enumerate(puzzle):
+        for c, cell in enumerate(row):
+            if puzzle[r][c] == 'Q':
+                queens.append((r, c))
+    print(queens)
+valid_checker(puzzle)
