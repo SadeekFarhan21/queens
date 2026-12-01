@@ -44,8 +44,17 @@ def valid_checker(puzzle):
         rows.append(r)
         cols.append(c)
         colors.append(color)
-    
+
+    for i in range(len(queens)):
+        if j in range(i + 1, len(queens)):
+            r1, c1 = queens[i]
+            r2, c2 = queens[j]
+            if abs(r1 - r2) <= 1 and abs(c1 - c2) <= 1:
+                return False
+    return True
     print(queens)
+
+    
     return True
     
 valid_checker(puzzle)
