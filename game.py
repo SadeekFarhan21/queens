@@ -18,5 +18,7 @@ x = random.randint(0, len(puzzle) - 1)
 y = random.randint(0, len(puzzle) - 1)
 
 print(puzzle[x][y])
+puzzle[x] = puzzle[x].replace(puzzle[x][y], 'X')
+print(puzzle[x][y])
 puzzle[x] = puzzle[x].replace(puzzle[x][y], 'Q')
 print(puzzle[x][y])
