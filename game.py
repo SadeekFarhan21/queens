@@ -32,5 +32,20 @@ def valid_checker(puzzle):
         for c, cell in enumerate(row):
             if puzzle[r][c] == 'Q':
                 queens.append((r, c))
+    
+    rows = []
+    cols = []
+    colors = []
+
+    for r, c in queens:
+        color = puzzle[r][c]
+        if r in rows or c in cols or color in colors:
+            return False
+        rows.append(r)
+        cols.append(c)
+        colors.append(color)
+    
     print(queens)
+    return True
+    
 valid_checker(puzzle)
