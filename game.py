@@ -10,16 +10,13 @@ with open('crowns-puzzles.json', 'r') as f:
 puzzle_number = random.randint(1, len(puzzles))
 puzzle = puzzles[puzzle_number - 1]
 puzzle = puzzle['regions']
-for row in puzzle:
-    for colors in row:
-        print(colors, end = ' ')
-    print()
-
 ## now that the board is loaded let's move to the next thing
 
-## clicking on the buttons
-x = random.randint(1, len(puzzles))
-y = random.randint(1, len(puzzles))
+## clicking on the buttons and changing the colors of that one
 
-puzzle[x][y] = 'Q'
-print(puzzle)
+x = random.randint(0, len(puzzle) - 1)
+y = random.randint(0, len(puzzle) - 1)
+
+print(puzzle[x][y])
+puzzle[x] = puzzle[x].replace(puzzle[x][y], 'Q')
+print(puzzle[x][y])
