@@ -17,3 +17,9 @@ for row in puzzle:
 
 ## now that the board is loaded let's move to the next thing
 
+## clicking on the buttons
+x = random.randint(1, len(puzzles))
+y = random.randint(1, len(puzzles))
+
+puzzle[x][y] = 'Q'
+print(puzzle)
